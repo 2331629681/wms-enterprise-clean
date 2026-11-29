@@ -1,0 +1,52 @@
+server:
+  port: 8081
+  shutdown: graceful
+  undertow:
+    threads:
+      io: 16
+      worker: 256
+
+spring:
+  application:
+    name: wms-core-service
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:file:./data/wms-db;AUTO_SERVER=TRUE
+    username: sa
+    password:
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      database: 0
+      timeout: 3000ms
+  redisson:
+    config: classpath:redisson.yml
+  cloud:
+    sentinel:
+      transport:
+        port: 8719
+      eager: true
+      web-context-unify: false
+      filter:
+        enabled: true
+    nacos:
+      discovery:
+        server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
+        namespace: ${NACOS_NAMESPACE:}
+        group: WMS_GROUP
+        weight: 1.0
+      config:
+        server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
+        namespace: ${NACOS_NAMESPACE:}
+        group: WMS_GROUP
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
